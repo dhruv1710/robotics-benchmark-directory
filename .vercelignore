@@ -1,0 +1,13 @@
+# Deploy only public/, api/ and vercel.json. api/_data.json IS deployed (server-only).
+data/
+curated/
+venues/
+arxiv/
+archive/
+pipeline/
+.github/
+.gstack/
+.mcp-token
+dev.js
+*.md
+LICENSE
