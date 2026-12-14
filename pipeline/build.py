@@ -140,6 +140,18 @@ rows=keep
 print('demoted (no physical-AI signal):',demoted);print('tier A promoted',sum(1 for r in rows if r['src']=='arxiv' and r['tier']=='A'),'dropped as already curated',dropped)
 from collections import Counter
 print(Counter(r['cat'] for r in rows if r['src']=='arxiv' and r['tier']=='A'))
+# --- final clean-up: drop entries that are not benchmarks or not physical-AI ---
+STRICT=re.compile(r'robot|embodied|manipulat|humanoid|locomotion|legged|quadruped|navigation|autonomous (driving|vehicle|driv)|self-driving|\bdriving\b|\bdrone|\buavs?\b|aerial|grasp|gripper|dexterous|\bvlas?\b|vision-language-action|world model|world-action|\bslam\b|odometry|physical (world|ai|agent|interaction|intelligence|reasoning)|tactile|surgical|teleoperat|sim-to-real|egocentric|carla|nuscenes|lidar|point tracking|motion (generation|planning)|\bagent',re.I)
+BTITLE=re.compile(r'bench|dataset|\bdata\b|arena|\bgym\b|suite|testbed|leaderboard|challenge|simulat|platform|evaluat|\bcorpus|\bexam\b|playground|environment|\bsim\b',re.I)
+JUNK=re.compile(r'team description|\bYOLO\d*\b.*overview|overview of',re.I)
+def keepable(r):
+    if r['src']=='curated': return True
+    aid=r['url'].rsplit('/',1)[-1]
+    txt=r['name']+' '+r.get('sub','')+' '+r.get('note','')+' '+ab.get(aid,'')[:500]
+    if JUNK.search(r['name']+' '+r.get('sub','')) or not STRICT.search(txt): return False
+    if r['tier']=='A': return True
+    return bool(BTITLE.search(r['name']))
+n0=len(rows);rows=[r for r in rows if keepable(r)];print('cleaned out',n0-len(rows),'-> kept',len(rows))
 # --- short abstract teaser for rows with no description ---
 filled=0
 for r in rows:
