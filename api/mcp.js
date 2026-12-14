@@ -3,7 +3,7 @@
 // If MCP_TOKEN is set, requests must send it as "Authorization: Bearer <token>" or "?key=<token>".
 const { list, stats, item, guard } = require('./_lib');
 
-const SCOPE = { type: 'string', enum: ['curated', 'reviewed', 'mined', 'all'], description: 'curated = hand-read benchmarks; reviewed = arXiv papers that introduce a benchmark (summary, tasks, setting extracted); mined = unverified leads; all = everything' };
+const SCOPE = { type: 'string', enum: ['curated', 'reviewed', 'mined', 'all'], description: 'all = everything (default); curated = the hand-organised entries; reviewed = the arXiv entries' };
 const FILTERS = {
   query: { type: 'string', description: 'Words that must all appear in name/description' },
   category: { type: 'string', description: 'e.g. "Manipulation", "World models", "VLA & generalist eval", "Nav / locomotion / humanoid / driving"' },

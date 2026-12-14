@@ -8,12 +8,10 @@ If it helps you find a benchmark, a ⭐ on this repo helps others find the direc
 
 ## What's in it
 
-| Tab | What it holds | How reliable |
-|---|---|---|
-| **Curated** | Hand-organised benchmarks, grouped by category and section | Abstract or project page read, or listed from an aggregator |
-| **Reviewed** | arXiv papers whose abstract says the authors introduce a benchmark, with summary, task count and sim/real setting extracted | Pattern-matched, not hand-checked |
-| **Candidates** | Remaining arXiv matches and NeurIPS, ICRA and IROS 2026 titles | Leads only, expect false positives |
-| **Everything** | All of the above, browsable by topic (world models, VLA, manipulation, …) | Mixed |
+One list of 1,437 benchmarks, browsable by category, topic, year, setting and class:
+
+- **Curated (267):** hand-organised, grouped by category and section.
+- **arXiv (1,170):** papers whose abstract says the authors introduce a benchmark, with summary, task count and sim/real setting extracted by pattern.
 
 ## Layout
 
