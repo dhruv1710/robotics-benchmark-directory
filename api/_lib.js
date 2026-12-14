@@ -39,7 +39,7 @@ function matcher(S) {
 const PAGE = 40, MAX_DEPTH = 800; // rows reachable per query; refine filters to go further
 
 function list(q) {
-  const scope = ['curated', 'reviewed', 'mined', 'all'].includes(q.scope) ? q.scope : 'curated';
+  const scope = ['curated', 'reviewed', 'mined', 'all'].includes(q.scope) ? q.scope : 'all';
   const S = {};
   for (const k of ['q', 'cat', 'sub', 'year', 'src', 'tier', 'cls', 'setting', 'topic', 'L']) S[k] = String(q[k] || '').slice(0, 80);
   const base = ROWS.filter(r => inScope(r, scope)), m = matcher(S);
