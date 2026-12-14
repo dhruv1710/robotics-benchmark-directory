@@ -120,10 +120,17 @@ def norm(x): return re.sub(r'\W','',x.lower())
 curnames={norm(r['name']) for r in rows if r['src']=='curated'}
 curids=set(re.findall(r'2[0-9]{3}\.[0-9]{5}',' '.join(r['note']+r['url'] for r in rows if r['src']=='curated')))
 abstracts={};keep=[];dropped=0;demoted=0
+# second-pass (pipeline/triage.py): tier B papers whose title is a benchmark, or that introduce a named one, join the reviewed list
+tri=json.load(open(R+'data/triage.json')) if os.path.exists(R+'data/triage.json') else {'title':[],'alongside':[]}
+tids={d['id'] for d in tri['title']}|{d['id'] for d in tri['alongside']}
+alias={d['id']:d['name'] for d in tri['alongside']}
+for r in rows:
+    if r['src']=='arxiv' and r['tier']=='B' and r['url'].rsplit('/',1)[-1] in tids: r['tier']='A'
 for r in rows:
     if not(r['src']=='arxiv' and r['tier']=='A'): keep.append(r);continue
     aid=r['url'].rsplit('/',1)[-1];t=ab.get(aid,'')
     full=r['name']; nm=full.split(':')[0].strip() if ':' in full and len(full.split(':')[0])<=40 else full
+    if aid in alias and len(alias[aid])>2: nm=alias[aid]
     if aid in curids or norm(nm) in curnames: dropped+=1;continue
     if not REL.search(full+' '+t): r['tier']='B';r['verified']=False;demoted+=1;keep.append(r);continue
     r.update(name=nm.strip('"“”\' ')[:110],sub=full if nm!=full else '',note=delatex(summary(t)) if t else '',cat=catof(full+' '+t),setting=setting(t),tasks=tasks(t),verified=True)
