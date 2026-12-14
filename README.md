@@ -11,7 +11,7 @@ If it helps you find a benchmark, a ⭐ on this repo helps others find the direc
 | Tab | What it holds | How reliable |
 |---|---|---|
 | **Curated** | Hand-organised benchmarks, grouped by category and section | Abstract or project page read, or listed from an aggregator |
-| **Screened** | arXiv papers whose abstract says the authors introduce a benchmark, with summary, task count and sim/real setting extracted | Pattern-matched, not hand-checked |
+| **Reviewed** | arXiv papers whose abstract says the authors introduce a benchmark, with summary, task count and sim/real setting extracted | Pattern-matched, not hand-checked |
 | **Candidates** | Remaining arXiv matches and NeurIPS, ICRA and IROS 2026 titles | Leads only, expect false positives |
 | **Everything** | All of the above, browsable by topic (world models, VLA, manipulation, …) | Mixed |
 
@@ -70,7 +70,7 @@ The live API still pages results (40 per page) and rate limits per IP, to keep t
 
 ## Method and gaps
 
-Sources: the arXiv API, the NeurIPS, CoRL, RSS, ICRA and IROS 2026 programmes, and benchmark aggregators. Curated entries were read by hand. Screened and candidate entries were classified by regex over titles and abstracts, so categories, task counts and settings can be wrong or blank. Coverage is best-effort and **not exhaustive**. Known gaps: ICLR 2027, WeChat-first Chinese outlets, and benchmarks that are not on arXiv or any page we mined.
+Sources: the arXiv API, the NeurIPS, CoRL, RSS, ICRA and IROS 2026 programmes, and benchmark aggregators. Curated entries were read by hand. Reviewed and candidate entries were classified by regex over titles and abstracts, so categories, task counts and settings can be wrong or blank. Coverage is best-effort and **not exhaustive**. Known gaps: ICLR 2027, WeChat-first Chinese outlets, and benchmarks that are not on arXiv or any page we mined.
 
 ## Deploy
 

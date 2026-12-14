@@ -67,7 +67,7 @@ async function list(q) {
   const pg = d.pages > 1 ? h('div', { class: 'pg' }, d.page > 1 ? h('a', { href: href('/', { ...q, page: d.page - 1 }) }, '← Prev') : null, h('span', { class: 'cur' }, d.page), 'of ' + d.pages, d.page < d.pages ? h('a', { href: href('/', { ...q, page: d.page + 1 }) }, 'Next →') : null) : null;
   const c = meta.counts;
   app.replaceChildren(heading(),
-    h('div', { class: 'tabs' }, h('a', { class: scope === 'curated' ? 'on' : '', href: '#/' }, 'Curated (' + c.curated + ')'), h('a', { class: scope === 'reviewed' ? 'on' : '', href: '#/?scope=reviewed' }, 'Screened (' + c.reviewed + ')'), h('a', { class: scope === 'mined' ? 'on' : '', href: '#/?scope=mined' }, 'Candidates (' + fmt(c.mined) + ')'), h('a', { class: scope === 'all' ? 'on' : '', href: '#/?scope=all' }, 'Everything (' + fmt(c.all) + ')')),
+    h('div', { class: 'tabs' }, h('a', { class: scope === 'curated' ? 'on' : '', href: '#/' }, 'Curated (' + c.curated + ')'), h('a', { class: scope === 'reviewed' ? 'on' : '', href: '#/?scope=reviewed' }, 'Reviewed (' + c.reviewed + ')'), h('a', { class: scope === 'mined' ? 'on' : '', href: '#/?scope=mined' }, 'Candidates (' + fmt(c.mined) + ')'), h('a', { class: scope === 'all' ? 'on' : '', href: '#/?scope=all' }, 'Everything (' + fmt(c.all) + ')')),
     topics, az,
     S.topic ? h('p', { class: 'cnt' }, 'Topic tags are keyword-based, and the crawl behind this directory was built to find benchmarks, so this is not every paper on the topic.') : null,
     h('div', { class: 'cols' }, side, h('div', {},
@@ -99,7 +99,7 @@ function about() {
   app.replaceChildren(heading(), h('div', { class: 'det' }, h('h1', {}, 'About'),
     h('p', {}, 'A directory of physical-AI and robotics benchmarks, built by crawling the arXiv API, the NeurIPS, CoRL, RSS, ICRA and IROS 2026 programmes and benchmark aggregators, then curating what could be read.'),
     h('p', {}, h('b', {}, 'Curated'), ' entries are organised by category and section. “read” means the abstract or project page was read; “listed” means taken from an aggregator.'),
-    h('p', {}, h('b', {}, 'Screened'), ' entries are arXiv papers whose abstract says the authors introduce a benchmark, testbed or evaluation suite and whose title looks like one. Summary, Tasks and Setting are extracted from the abstract by pattern, so they can be wrong or blank; categories are keyword-based. Entries already curated are not repeated.'),
+    h('p', {}, h('b', {}, 'Reviewed'), ' entries are arXiv papers whose abstract says the authors introduce a benchmark, testbed or evaluation suite and whose title looks like one. Summary, Tasks and Setting are extracted from the abstract by pattern, so they can be wrong or blank; categories are keyword-based. Entries already curated are not repeated.'),
     h('p', {}, h('b', {}, 'Candidates'), ' were mined by regex over abstracts and titles and are unverified. B: weaker signal. C: title only. Expect false positives.'),
     h('p', {}, 'Known gaps: ICLR 2027, WeChat-first Chinese outlets, and benchmarks not on arXiv or any mined page.'),
     h('p', {}, 'The code is open source on ', h('a', { href: 'https://github.com/dhruv1710/robotics-benchmark-directory', target: '_blank', rel: 'noopener' }, 'GitHub'), '. The dataset is served through an API and is not offered as a download.')), foot());
