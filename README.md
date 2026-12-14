@@ -25,8 +25,9 @@ api/             Serverless functions (Vercel)
   item.js          GET  /api/item   one entry + abstract + related entries
   stars.js         GET  /api/stars  live GitHub star count for the header
   mcp.js           POST /api/mcp    MCP server so Claude can query the directory
-  _data.sample.json  30-entry sample so the repo runs on its own
-pipeline/build.py  Builds api/_data.json from the private crawl outputs
+  _data.json       the full dataset (open, see dataset/)
+dataset/         benchmarks.csv, the same data as a spreadsheet
+pipeline/build.py  Builds the dataset from the crawl outputs
 dev.js           Local server for public/ + api/
 vercel.json
 ```
@@ -36,11 +37,8 @@ vercel.json
 Node 18+, nothing to install.
 
 ```bash
-node dev.js        # http://localhost:3000, serving the 30-entry sample
+node dev.js        # http://localhost:3000, full dataset
 ```
-
-To use a full dataset, put `_data.json` next to `_data.sample.json` in `api/`, same shape:
-`{ "rows": [ { "name", "cat", "sub", "year", "src", "tier", "note", "url", "topics", "tasks", "setting" } ], "abs": { "<arxiv id>": "<abstract>" } }`.
 
 ## Use it from Claude (MCP)
 
@@ -55,27 +53,20 @@ To use a full dataset, put `_data.json` next to `_data.sample.json` in `api/`, s
 **Claude Code:**
 
 ```bash
-claude mcp add --transport http benchmarks https://robot-bench-directory.vercel.app/api/mcp \
-  --header "Authorization: Bearer $MCP_TOKEN"
+claude mcp add --transport http benchmarks https://robot-bench-directory.vercel.app/api/mcp
 ```
 
-**Claude.ai** (Settings → Connectors → Add custom connector): use `https://robot-bench-directory.vercel.app/api/mcp?key=<token>` as the URL.
+**Claude.ai** (Settings → Connectors → Add custom connector): use `https://robot-bench-directory.vercel.app/api/mcp` as the URL.
 
 Then ask things like "what real-world manipulation benchmarks came out in 2026?", "which world-model benchmarks evaluate physics?" or "compare the largest humanoid benchmarks by task count".
 
-When `MCP_TOKEN` is set on the deployment, the endpoint requires it. Leave it unset to make the MCP server open to anyone.
+The endpoint is open, no key needed. To lock your own deployment, set `MCP_TOKEN`.
 
-## Data policy
+## Data
 
-The dataset behind the live site is **not** in this repository and is not offered as a bulk download. The repo contains the code, the build script and a 30-entry sample.
+The dataset is open: [`dataset/benchmarks.csv`](dataset/benchmarks.csv) and [`api/_data.json`](api/_data.json) (with arXiv abstracts). Use it, fork it, build on it. The data is licensed CC BY 4.0, so credit this directory. arXiv metadata is CC0; code is MIT.
 
-The API makes bulk copying harder, not impossible:
-
-- No endpoint returns the full dataset. Pages are capped at 40 rows, and any one query at 800 reachable rows.
-- Requests are rate limited per IP (45 per minute). Set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` to share the counters across serverless instances; without them the limit is best-effort per instance.
-- The data file is a server-only module, never served as a static asset.
-
-Anything a person can read on the site can in principle be scraped slowly. These measures raise the cost; they don't remove it.
+The live API still pages results (40 per page) and rate limits per IP, to keep the site fast. If you want everything, take the files above.
 
 ## Method and gaps
 
@@ -84,7 +75,7 @@ Sources: the arXiv API, the NeurIPS, CoRL, RSS, ICRA and IROS 2026 programmes, a
 ## Deploy
 
 ```bash
-python3 pipeline/build.py    # needs the private data/ and curated/ folders
+python3 pipeline/build.py    # needs the raw crawl in data/ and curated/ (not in the repo); the built dataset is
 vercel deploy --prod
 ```
 

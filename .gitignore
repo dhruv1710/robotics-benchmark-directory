@@ -1,10 +1,8 @@
-# The dataset is intentionally NOT published (see README, "Data policy").
 /data/
 /curated/
 /venues/
 /arxiv/
 /archive/
-/api/_data.json
 
 # local / tooling
 /.vercel/

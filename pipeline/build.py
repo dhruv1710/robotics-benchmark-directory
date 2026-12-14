@@ -188,3 +188,9 @@ samp=random.sample(cur,16)+random.sample(rev,8)+random.sample(mined,6)
 sab={u['url'].rsplit('/',1)[-1]:abstracts[u['url'].rsplit('/',1)[-1]] for u in samp if u['url'].rsplit('/',1)[-1] in abstracts}
 open(R+'api/_data.sample.json','w').write(json.dumps({'rows':samp,'abs':sab},ensure_ascii=False,separators=(',',':')))
 print('wrote api/_data.sample.json:',len(samp),'rows')
+
+os.makedirs(R+'dataset',exist_ok=True)
+with open(R+'dataset/benchmarks.csv','w',newline='') as f:
+    w=csv.writer(f);w.writerow(['name','category','subsection','year','source','tier','description','url','topics','setting','tasks'])
+    for r in rows: w.writerow([r['name'],r['cat'],r.get('sub',''),r.get('year') or '',r['src'],r['tier'],r['note'],r['url'],';'.join(r.get('topics',[])),r.get('setting',''),r.get('tasks','')])
+print('wrote dataset/benchmarks.csv')
