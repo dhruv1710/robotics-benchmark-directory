@@ -2,7 +2,7 @@
 
 A browsable directory of physical-AI and robotics benchmarks: VLA and generalist-policy evaluation, manipulation, world models, embodied reasoning, navigation, humanoids, driving, datasets and competitions.
 
-**Live site: https://robot-bench-directory.vercel.app**
+**Live site: https://benchmarks.latentrobots.com**
 
 If it helps you find a benchmark, a ⭐ on this repo helps others find the directory.
 
@@ -51,10 +51,10 @@ node dev.js        # http://localhost:3000, full dataset
 **Claude Code:**
 
 ```bash
-claude mcp add --transport http benchmarks https://robot-bench-directory.vercel.app/api/mcp
+claude mcp add --transport http benchmarks https://benchmarks.latentrobots.com/api/mcp
 ```
 
-**Claude.ai** (Settings → Connectors → Add custom connector): use `https://robot-bench-directory.vercel.app/api/mcp` as the URL.
+**Claude.ai** (Settings → Connectors → Add custom connector): use `https://benchmarks.latentrobots.com/api/mcp` as the URL.
 
 Then ask things like "what real-world manipulation benchmarks came out in 2026?", "which world-model benchmarks evaluate physics?" or "compare the largest humanoid benchmarks by task count".
 
