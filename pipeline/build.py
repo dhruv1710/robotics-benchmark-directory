@@ -151,6 +151,10 @@ def keepable(r):
     if JUNK.search(r['name']+' '+r.get('sub','')) or not STRICT.search(txt): return False
     if r['tier']=='A': return True
     return bool(BTITLE.search(r['name']))
+# de-duplicate: venue listings that are also on arXiv, and arXiv rows already in the curated list
+_ax={norm(r['name']) for r in rows if r['src']=='arxiv'}|{norm(r.get('sub','')) for r in rows if r['src']=='arxiv'}
+_cu={r['url'] for r in rows if r['src']=='curated' and r['url']}
+rows=[r for r in rows if not(r['src'] in('neurips','icra','iros') and norm(r['name']) in _ax) and not(r['src']=='arxiv' and r['url'] in _cu)]
 n0=len(rows);rows=[r for r in rows if keepable(r)];print('cleaned out',n0-len(rows),'-> kept',len(rows))
 # --- short abstract teaser for rows with no description ---
 filled=0
